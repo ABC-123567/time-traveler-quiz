@@ -180,43 +180,41 @@ function getPercent(leftScore, rightScore) {
   return Math.round((leftScore / total) * 100);
 }
 
-function getDimensionVector(scores) {
+function getUserProfile(scores) {
   return {
-    E: scores.E >= scores.I ? 1 : 0,
-    I: scores.I > scores.E ? 1 : 0,
-    S: scores.S >= scores.N ? 1 : 0,
-    N: scores.N > scores.S ? 1 : 0,
-    T: scores.T >= scores.F ? 1 : 0,
-    F: scores.F > scores.T ? 1 : 0,
-    J: scores.J >= scores.P ? 1 : 0,
-    P: scores.P > scores.J ? 1 : 0
+    E: scores.E + scores.I === 0 ? 50 : Math.round((scores.E / (scores.E + scores.I)) * 100),
+    N: scores.N + scores.S === 0 ? 50 : Math.round((scores.N / (scores.N + scores.S)) * 100),
+    T: scores.T + scores.F === 0 ? 50 : Math.round((scores.T / (scores.T + scores.F)) * 100),
+    P: scores.P + scores.J === 0 ? 50 : Math.round((scores.P / (scores.P + scores.J)) * 100)
   };
 }
 
 function getRanking(scores) {
-  const user = getDimensionVector(scores);
+  const user = getUserProfile(scores);
 
   const ranked = characters.map((character) => {
-    let matches = 0;
+    const c = character.profile;
+    const distance = Math.sqrt(
+      Math.pow(user.E - c.E, 2) +
+      Math.pow(user.N - c.N, 2) +
+      Math.pow(user.T - c.T, 2) +
+      Math.pow(user.P - c.P, 2)
+    );
 
-    ["E", "I", "S", "N", "T", "F", "J", "P"].forEach((key) => {
-      if (user[key] === character.dimensions[key]) {
-        matches++;
-      }
-    });
+    const matchScore = Math.max(0, 100 - Math.round(distance / 2));
 
     return {
       ...character,
-      matches
+      matchScore
     };
   });
 
-  return ranked.sort((a, b) => b.matches - a.matches);
+  return ranked.sort((a, b) => b.matchScore - a.matchScore);
 }
 
 function normalizeTopFive(ranking) {
   const top5 = ranking.slice(0, 5);
-  const total = top5.reduce((sum, item) => sum + item.matches, 0);
+  const total = top5.reduce((sum, item) => sum + item.matchScore, 0);
 
   if (total === 0) {
     const share = Math.round(100 / 5);
@@ -229,7 +227,7 @@ function normalizeTopFive(ranking) {
     if (index === top5.length - 1) {
       percent = 100 - allocated;
     } else {
-      percent = Math.round((item.matches / total) * 100);
+      percent = Math.round((item.matchScore / total) * 100);
       allocated += percent;
     }
     return { ...item, matchPercent: percent };
@@ -239,39 +237,15 @@ function normalizeTopFive(ranking) {
 }
 
 function getRadarValues(scores, character) {
-  const dimensions = [
-    {
-      left: "E",
-      right: "I",
-      label: "外向/内向"
-    },
-    {
-      left: "S",
-      right: "N",
-      label: "实感/直觉"
-    },
-    {
-      left: "T",
-      right: "F",
-      label: "思考/情感"
-    },
-    {
-      left: "J",
-      right: "P",
-      label: "计划/灵活"
-    }
+  const user = getUserProfile(scores);
+  const c = character.profile;
+
+  return [
+    { label: "外向/内向", user: user.E / 100, character: c.E / 100 },
+    { label: "实感/直觉", user: user.N / 100, character: c.N / 100 },
+    { label: "思考/情感", user: user.T / 100, character: c.T / 100 },
+    { label: "计划/灵活", user: user.P / 100, character: c.P / 100 }
   ];
-
-  return dimensions.map((item) => {
-    const userValue = getPercent(scores[item.left], scores[item.right]) / 100;
-    const characterValue = character.dimensions[item.left] === 1 ? 1 : 0;
-
-    return {
-      label: item.label,
-      user: userValue,
-      character: characterValue
-    };
-  });
 }
 
 function drawRadarChart(values) {
