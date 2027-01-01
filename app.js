@@ -205,19 +205,37 @@ function getRanking(scores) {
       }
     });
 
-    const matchPercent = Math.round((matches / 8) * 100);
-
     return {
       ...character,
-      matches,
-      matchPercent
+      matches
     };
   });
 
-  return ranked.sort((a, b) => {
-    if (b.matches !== a.matches) return b.matches - a.matches;
-    return b.matchPercent - a.matchPercent;
+  return ranked.sort((a, b) => b.matches - a.matches);
+}
+
+function normalizeTopFive(ranking) {
+  const top5 = ranking.slice(0, 5);
+  const total = top5.reduce((sum, item) => sum + item.matches, 0);
+
+  if (total === 0) {
+    const share = Math.round(100 / 5);
+    return top5.map((item) => ({ ...item, matchPercent: share }));
+  }
+
+  let allocated = 0;
+  const normalized = top5.map((item, index) => {
+    let percent;
+    if (index === top5.length - 1) {
+      percent = 100 - allocated;
+    } else {
+      percent = Math.round((item.matches / total) * 100);
+      allocated += percent;
+    }
+    return { ...item, matchPercent: percent };
   });
+
+  return normalized;
 }
 
 function getRadarValues(scores, character) {
@@ -334,7 +352,8 @@ function drawRadarChart(values) {
 
 function showResult() {
   const scores = calculateScores();
-  const ranking = getRanking(scores);
+  const rawRanking = getRanking(scores);
+  const ranking = normalizeTopFive(rawRanking);
   const character = ranking[0];
 
   lastScores = scores;
