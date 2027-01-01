@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>时间旅人性格测试</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <div class="topbar">
+      <button class="btn secondary small" onclick="openGallery()">人物图鉴</button>
+      <button class="btn secondary small" onclick="clearSavedProgress()">清除进度</button>
+    </div>
+
+    <section id="startPage" class="card">
+      <div class="badge">TIME TRAVEL PERSONALITY TEST</div>
+      <h1>你是哪一位时间旅人？</h1>
+      <p>
+        这是一个以《神秘博士》系列人物为灵感的趣味性格测试。
+        你将回答 20 道题，系统会匹配最接近的角色，并展示性格、关键词、冒险方式、匹配排行和雷达图。
+      </p>
+
+      <div class="meta">
+        <div class="meta-item">
+          <strong>20</strong>
+          <span>道题目</span>
+        </div>
+        <div class="meta-item">
+          <strong>18</strong>
+          <span>位角色</span>
+        </div>
+        <div class="meta-item">
+          <strong>5</strong>
+          <span>名匹配排行</span>
+        </div>
+      </div>
+
+      <button id="startBtn" class="btn" onclick="startQuiz()">开始穿越</button>
+      <div id="resumeHint" class="save-status"></div>
+
+      <div class="notice">
+        本测试仅用于娱乐和自我探索，不代表官方心理测评，也不构成心理诊断。
+      </div>
+    </section>
+
+    <section id="quizPage" class="card hidden">
+      <div class="progress-wrap">
+        <div id="progressBar" class="progress-bar"></div>
+      </div>
+
+      <div id="questionNumber" class="question-number"></div>
+      <div id="questionText" class="question-text"></div>
+      <div id="options" class="options"></div>
+
+      <div class="actions">
+        <button id="prevBtn" class="btn secondary" onclick="prevQuestion()">上一题</button>
+        <button id="nextBtn" class="btn" onclick="nextQuestion()">下一题</button>
+      </div>
+
+      <div id="saveStatus" class="save-status"></div>
+    </section>
+
+    <section id="resultPage" class="card hidden">
+      <div class="result-hero">
+        <div class="badge">YOUR TIME TRAVELER PROFILE</div>
+        <div id="resultName" class="result-name"></div>
+        <div id="resultTitle" class="result-title"></div>
+        <div id="resultTag" class="result-tag"></div>
+        <p id="resultDesc"></p>
+      </div>
+
+      <div class="section-title">四维匹配雷达图</div>
+      <div class="radar-wrap">
+        <canvas id="radarCanvas" width="320" height="320"></canvas>
+        <div class="radar-legend">
+          <div class="legend-item">
+            <span class="legend-dot" style="background:#4cc9f0"></span>
+            <span>你的倾向</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot" style="background:#ffd166"></span>
+            <span>主角色倾向</span>
+          </div>
+          <p style="font-size:13px;margin:0;">
+            雷达图用于展示你与主角色在四个维度上的接近程度，不是专业心理诊断。
+          </p>
+        </div>
+      </div>
+
+      <div id="dimensions"></div>
+
+      <div class="section-title">性格关键词</div>
+      <div id="traits" class="trait-list"></div>
+
+      <div class="section-title">适合你的冒险方式</div>
+      <p id="adventure"></p>
+
+      <div class="section-title">角色匹配排行</div>
+      <div id="ranking" class="rank-list"></div>
+
+      <div class="actions">
+        <button class="btn secondary" onclick="restartQuiz()">重新测试</button>
+        <button class="btn secondary" onclick="copyResult()">复制结果</button>
+        <button class="btn" onclick="openPoster()">生成分享海报</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="galleryModal" class="modal-mask hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h2>人物图鉴</h2>
+          <p>点击任意角色，查看完整性格档案。</p>
+        </div>
+        <button class="close-btn" onclick="closeModal('galleryModal')">×</button>
+      </div>
+      <div id="galleryGrid" class="gallery-grid"></div>
+    </div>
+  </div>
+
+  <div id="detailModal" class="modal-mask hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h2 id="detailName"></h2>
+          <div id="detailEnglish" class="en"></div>
+        </div>
+        <button class="close-btn" onclick="closeModal('detailModal')">×</button>
+      </div>
+      <div id="detailTag" class="result-tag"></div>
+      <p id="detailDesc"></p>
+      <div class="section-title">性格关键词</div>
+      <div id="detailTraits" class="trait-list"></div>
+      <div class="section-title">适合的冒险方式</div>
+      <p id="detailAdventure"></p>
+    </div>
+  </div>
+
+  <div id="posterModal" class="modal-mask hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h2>分享海报</h2>
+          <p>可长按图片保存，或点击按钮下载。</p>
+        </div>
+        <button class="close-btn" onclick="closeModal('posterModal')">×</button>
+      </div>
+      <canvas id="posterCanvas" width="900" height="1200"></canvas>
+      <div class="actions">
+        <button class="btn" onclick="downloadPoster()">下载海报</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
