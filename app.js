@@ -109,10 +109,12 @@ function renderQuestion() {
     button.onclick = () => {
       answers[currentIndex] = index;
       saveProgress();
-      renderQuestion();
 
       if (currentIndex < total - 1) {
-        setTimeout(() => nextQuestion(), 220);
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResult();
       }
     };
 
