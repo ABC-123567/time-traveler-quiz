@@ -205,7 +205,7 @@ function getRanking(scores) {
       }
     });
 
-    const matchPercent = Math.round((matches / 4) * 100);
+    const matchPercent = Math.round((matches / 8) * 100);
 
     return {
       ...character,
