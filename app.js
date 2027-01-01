@@ -158,7 +158,9 @@ function calculateScores() {
     E: 0, I: 0,
     S: 0, N: 0,
     T: 0, F: 0,
-    J: 0, P: 0
+    J: 0, P: 0,
+    C: 0, O: 0,
+    A: 0, G: 0
   };
 
   questions.forEach((question, qIndex) => {
@@ -185,7 +187,9 @@ function getUserProfile(scores) {
     E: scores.E + scores.I === 0 ? 50 : Math.round((scores.E / (scores.E + scores.I)) * 100),
     N: scores.N + scores.S === 0 ? 50 : Math.round((scores.N / (scores.N + scores.S)) * 100),
     T: scores.T + scores.F === 0 ? 50 : Math.round((scores.T / (scores.T + scores.F)) * 100),
-    P: scores.P + scores.J === 0 ? 50 : Math.round((scores.P / (scores.P + scores.J)) * 100)
+    P: scores.P + scores.J === 0 ? 50 : Math.round((scores.P / (scores.P + scores.J)) * 100),
+    C: scores.C + scores.O === 0 ? 50 : Math.round((scores.C / (scores.C + scores.O)) * 100),
+    A: scores.A + scores.G === 0 ? 50 : Math.round((scores.A / (scores.A + scores.G)) * 100)
   };
 }
 
@@ -198,10 +202,12 @@ function getRanking(scores) {
       Math.pow(user.E - c.E, 2) +
       Math.pow(user.N - c.N, 2) +
       Math.pow(user.T - c.T, 2) +
-      Math.pow(user.P - c.P, 2)
+      Math.pow(user.P - c.P, 2) +
+      Math.pow(user.C - c.C, 2) +
+      Math.pow(user.A - c.A, 2)
     );
 
-    const matchScore = Math.max(0, 100 - Math.round(distance / 2));
+    const matchScore = Math.max(0, 100 - Math.round(distance / 2.5));
 
     return {
       ...character,
@@ -244,7 +250,9 @@ function getRadarValues(scores, character) {
     { label: "外向/内向", user: user.E / 100, character: c.E / 100 },
     { label: "实感/直觉", user: user.N / 100, character: c.N / 100 },
     { label: "思考/情感", user: user.T / 100, character: c.T / 100 },
-    { label: "计划/灵活", user: user.P / 100, character: c.P / 100 }
+    { label: "计划/灵活", user: user.P / 100, character: c.P / 100 },
+    { label: "混沌/秩序", user: user.C / 100, character: c.C / 100 },
+    { label: "自主/协作", user: user.A / 100, character: c.A / 100 }
   ];
 }
 
