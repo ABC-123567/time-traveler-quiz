@@ -351,6 +351,14 @@ function showResult() {
   document.getElementById("resultDesc").textContent = character.desc;
   document.getElementById("adventure").textContent = character.adventure;
 
+  const resultImage = document.getElementById("resultImage");
+  if (character.image) {
+    resultImage.src = character.image;
+    resultImage.style.display = "block";
+  } else {
+    resultImage.style.display = "none";
+  }
+
   const radarValues = getRadarValues(scores, character);
   drawRadarChart(radarValues);
 
@@ -469,9 +477,14 @@ function openGallery() {
     const card = document.createElement("div");
     card.className = "gallery-card";
     card.innerHTML = `
-      <h3>${character.name}</h3>
-      <div class="title">${character.title}</div>
-      <div class="en">${character.english}</div>
+      <div class="gallery-card-top">
+        ${character.image ? `<img class="gallery-avatar" src="${character.image}" alt="${character.name}">` : `<div class="gallery-avatar placeholder">?</div>`}
+        <div>
+          <h3>${character.name}</h3>
+          <div class="title">${character.title}</div>
+          <div class="en">${character.english}</div>
+        </div>
+      </div>
       <div class="tag">${character.tag}</div>
       <p>${character.desc}</p>
     `;
@@ -489,6 +502,16 @@ function openDetail(character) {
   document.getElementById("detailTag").textContent = character.tag;
   document.getElementById("detailDesc").textContent = character.desc;
   document.getElementById("detailAdventure").textContent = character.adventure;
+
+  const detailImage = document.getElementById("detailImage");
+  if (detailImage) {
+    if (character.image) {
+      detailImage.src = character.image;
+      detailImage.style.display = "block";
+    } else {
+      detailImage.style.display = "none";
+    }
+  }
 
   const traits = document.getElementById("detailTraits");
   traits.innerHTML = "";
