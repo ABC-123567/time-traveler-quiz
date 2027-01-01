@@ -292,7 +292,7 @@ const characters = [
     traits: ["战略思维强", "目标感极强", "善于布局", "不愿屈服"],
     adventure: "你适合需要长期谋划、心理博弈和复杂决策的冒险。比起跟随别人的路线，你更想亲自定义结局。",
     profile: { E: 15, N: 80, T: 85, P: 20, C: 85, A: 90 },
-    image: "图片/Master.png"
+    image: "images/master.png"
   },
   {
     name: "第十一任博士",
@@ -303,7 +303,7 @@ const characters = [
     traits: ["想象力丰富", "喜欢探索规律", "思维敏捷", "内心柔软"],
     adventure: "你适合充满谜题、未知文明和时间悖论的旅程。你不需要所有答案都提前准备好，因为你享受发现的过程。",
     profile: { E: 30, N: 85, T: 60, P: 80, C: 60, A: 70 },
-    image: "图片/第十一任博士.png"
+    image: "images/doctor11.png"
   },
   {
     name: "瑞弗·宋",
@@ -314,7 +314,7 @@ const characters = [
     traits: ["自信果断", "善于规划", "适应力强", "重视承诺"],
     adventure: "你适合需要独立行动、破解谜团和掌控节奏的冒险。即使时间线混乱，你也能找到自己的方向。",
     profile: { E: 75, N: 70, T: 75, P: 25, C: 50, A: 80 },
-    image: "图片/瑞文宋.png"
+    image: "images/river.png"
   },
   {
     name: "第十任博士",
@@ -325,7 +325,7 @@ const characters = [
     traits: ["临场反应快", "语言感染力强", "敢于挑战规则", "情感浓烈"],
     adventure: "你适合节奏快、变化多、需要即兴发挥的冒险。你不喜欢僵化的流程，更愿意在行动中寻找答案。",
     profile: { E: 85, N: 75, T: 45, P: 85, C: 75, A: 60 },
-    image: "图片/第十任博士.png"
+    image: "images/doctor10.png"
   },
   {
     name: "艾米·庞德",
@@ -336,7 +336,7 @@ const characters = [
     traits: ["信念坚定", "想象力丰富", "重视关系", "敢于等待"],
     adventure: "你适合跨越时间、寻找真相和守护重要之人的旅程。你会在不确定中，仍然选择相信。",
     profile: { E: 40, N: 80, T: 30, P: 35, C: 55, A: 55 },
-    image: "图片/艾米.png"
+    image: "images/amy.png"
   },
   {
     name: "罗丝·泰勒",
@@ -347,7 +347,7 @@ const characters = [
     traits: ["情感真诚", "愿意成长", "重视连接", "勇敢面对未知"],
     adventure: "你适合从平凡生活走向宏大冒险的旅程。你会在经历中逐渐发现，自己比想象中更有力量。",
     profile: { E: 65, N: 65, T: 20, P: 60, C: 40, A: 50 },
-    image: "图片/罗丝.png"
+    image: "images/rose.png"
   },
   {
     name: "唐娜·诺布尔",
@@ -358,7 +358,7 @@ const characters = [
     traits: ["共情能力强", "责任感突出", "表达直接", "善于凝聚团队"],
     adventure: "你适合需要团队协作、照顾他人和共同面对危机的冒险。你的价值不在于拥有特殊能力，而在于始终选择善良。",
     profile: { E: 80, N: 35, T: 25, P: 30, C: 35, A: 45 },
-    image: "图片/唐娜.png"
+    image: "images/donna.png"
   },
   {
     name: "克拉拉·奥斯温",
@@ -369,7 +369,7 @@ const characters = [
     traits: ["好奇心旺盛", "自我意识强", "敢于冒险", "思维细腻"],
     adventure: "你适合充满身份谜题、时间循环和自我发现的旅程。你会一边探索世界，一边寻找真正的自己。",
     profile: { E: 55, N: 75, T: 35, P: 70, C: 65, A: 75 },
-    image: "图片/克拉拉.png"
+    image: "images/clara.png"
   },
   {
     name: "莎拉·简·史密斯",
@@ -380,7 +380,7 @@ const characters = [
     traits: ["观察力强", "逻辑严谨", "勇敢执着", "重视真相"],
     adventure: "你适合调查谜团、揭露阴谋和保护他人的冒险。你会用耐心和证据，一步步接近答案。",
     profile: { E: 45, N: 30, T: 80, P: 20, C: 25, A: 65 },
-    image: "图片/莎拉简.png"
+    image: "images/sarahjane.png"
   },
   {
     name: "玛莎·琼斯",
@@ -391,7 +391,7 @@ const characters = [
     traits: ["责任感强", "情绪稳定", "善于照顾他人", "坚持原则"],
     adventure: "你适合需要长期坚持、医疗救援和团队支持的冒险。你不一定站在最耀眼的位置，但会成为可靠的后盾。",
     profile: { E: 35, N: 35, T: 25, P: 15, C: 20, A: 50 },
-    image: "图片/玛莎.png"
+    image: "images/martha.png"
   },
   {
     name: "杰克上校",
@@ -402,7 +402,7 @@ const characters = [
     traits: ["行动力强", "善于指挥", "适应力好", "敢于承担"],
     adventure: "你适合需要快速决策、团队指挥和正面应对危险的冒险。越是混乱的局面，越能激发你的领导能力。",
     profile: { E: 90, N: 45, T: 65, P: 30, C: 50, A: 70 },
-    image: "图片/杰克上校.png"
+    image: "images/jack.png"
   },
   {
     name: "罗里·威廉姆斯",
@@ -413,7 +413,7 @@ const characters = [
     traits: ["忠诚坚定", "温柔克制", "长期坚持", "关键时刻可靠"],
     adventure: "你适合需要守护、等待和牺牲的冒险。你不一定喜欢成为焦点，但会用行动证明自己的爱与责任。",
     profile: { E: 50, N: 40, T: 20, P: 20, C: 15, A: 35 },
-    image: "图片/罗里.png"
+    image: "images/rory.png"
   },
   {
     name: "米奇·史密斯",
@@ -424,7 +424,7 @@ const characters = [
     traits: ["脚踏实地", "动手能力强", "忠诚可靠", "持续成长"],
     adventure: "你适合需要实际操作、救援和逐步突破自我的冒险。你会用真实行动，而不是华丽言辞证明自己。",
     profile: { E: 55, N: 35, T: 60, P: 55, C: 30, A: 60 },
-    image: "图片/米奇.png"
+    image: "images/mickey.png"
   },
   {
     name: "露比·桑迪",
@@ -435,7 +435,7 @@ const characters = [
     traits: ["情感细腻", "好奇心强", "重视归属", "愿意尝试"],
     adventure: "你适合寻找身世、建立连接和体验不同世界的冒险。你会在旅程中逐渐理解自己是谁。",
     profile: { E: 60, N: 60, T: 15, P: 65, C: 45, A: 40 },
-    image: "图片/露比.png"
+    image: "images/ruby.png"
   },
   {
     name: "第九任博士",
@@ -446,7 +446,7 @@ const characters = [
     traits: ["临场果断", "目标明确", "情绪浓烈", "保护欲强"],
     adventure: "你适合节奏紧张、需要立即行动的冒险。你会在危机中迅速判断，并承担自己选择的后果。",
     profile: { E: 70, N: 40, T: 70, P: 75, C: 55, A: 65 },
-    image: "图片/第九任博士.png"
+    image: "images/doctor9.png"
   },
   {
     name: "赛博人",
@@ -457,7 +457,7 @@ const characters = [
     traits: ["高度理性", "重视效率", "目标统一", "情感克制"],
     adventure: "你适合需要系统规划、机械操作和标准化执行的任务。但如果只追求效率，也可能失去理解他人的能力。",
     profile: { E: 25, N: 20, T: 95, P: 10, C: 5, A: 30 },
-    image: "图片/赛博人.png"
+    image: "images/cyberman.png"
   },
   {
     name: "戴立克",
@@ -468,7 +468,7 @@ const characters = [
     traits: ["目标极端明确", "服从集体意志", "执行力强", "不容妥协"],
     adventure: "你适合需要高度组织、持续推进和长期战略的任务。不过，当目标变成征服或排除异己时，也容易走向极端。",
     profile: { E: 60, N: 25, T: 90, P: 5, C: 10, A: 85 },
-    image: "图片/戴立克.png"
+    image: "images/dalek.png"
   },
   {
     name: "第十二任博士",
@@ -479,6 +479,6 @@ const characters = [
     traits: ["独立思考", "逻辑严密", "责任感强", "外表疏离内心复杂"],
     adventure: "你适合需要深度判断、长期布局和道德抉择的冒险。你会在孤独中寻找答案，也会为了责任付出代价。",
     profile: { E: 20, N: 65, T: 80, P: 25, C: 40, A: 80 },
-    image: "图片/第十二任博士.png"
+    image: "images/doctor12.png"
   }
 ];
