@@ -471,6 +471,7 @@ function openGallery() {
     card.className = "gallery-card";
     card.innerHTML = `
       <h3>${character.name}</h3>
+      <div class="title">${character.title}</div>
       <div class="en">${character.english}</div>
       <div class="tag">${character.tag}</div>
       <p>${character.desc}</p>
@@ -485,6 +486,7 @@ function openGallery() {
 function openDetail(character) {
   document.getElementById("detailName").textContent = character.name;
   document.getElementById("detailEnglish").textContent = character.english;
+  document.getElementById("detailTitle").textContent = character.title;
   document.getElementById("detailTag").textContent = character.tag;
   document.getElementById("detailDesc").textContent = character.desc;
   document.getElementById("detailAdventure").textContent = character.adventure;
