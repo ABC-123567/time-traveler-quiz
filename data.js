@@ -3,10 +3,10 @@ const questions = [
   {
     text: "你和同伴误入一座正在坍塌的未来城市，警报不断响起。你会怎么做？",
     options: [
-      { text: "先观察建筑结构，独自找到最安全的撤离路线", score: { I: 4 } },
+      { text: "独自找条路溜走，管别人死活", score: { I: 4 } },
       { text: "一边观察，一边和同伴商量撤离方案", score: { I: 1 } },
       { text: "大声指挥同伴，安排每个人撤离的顺序", score: { E: 1 } },
-      { text: "立刻组织所有人撤离，不让任何人落下", score: { E: 4 } }
+      { text: "挨个拽着人跑，一个都不能少", score: { E: 4 } }
     ]
   },
   {
@@ -30,10 +30,10 @@ const questions = [
   {
     text: "在一次成功的冒险后，你更倾向于怎么庆祝？",
     options: [
-      { text: "一个人安静地回味整个经历", score: { I: 4 } },
+      { text: "躲起来，谁也别来找我", score: { I: 4 } },
       { text: "和最亲近的人分享感受", score: { I: 1 } },
       { text: "和团队一起聚餐庆祝", score: { E: 1 } },
-      { text: "举办派对，邀请所有人来", score: { E: 4 } }
+      { text: "把整个酒吧包下来，狂欢到天亮", score: { E: 4 } }
     ]
   },
   {
@@ -42,7 +42,7 @@ const questions = [
       { text: "保持沉默，等别人先开口", score: { I: 4 } },
       { text: "只和身边一两个人交谈", score: { I: 1 } },
       { text: "主动找话题，但不主导全场", score: { E: 1 } },
-      { text: "迅速融入群体，成为活跃的一员", score: { E: 4 } }
+      { text: "抢过话筒，让所有人都听你的", score: { E: 4 } }
     ]
   },
 
@@ -68,7 +68,7 @@ const questions = [
   {
     text: "TARDIS 突然故障，把你送到一个没有任何资料的时代。你会？",
     options: [
-      { text: "先确认时间、地点和周围环境", score: { S: 4 } },
+      { text: "先确认经纬度、年代、周边环境，画地图", score: { S: 4 } },
       { text: "大致了解环境，再行动", score: { S: 1 } },
       { text: "先感受这个时代的氛围", score: { N: 1 } },
       { text: "把意外当成冒险，先探索这个时代的秘密", score: { N: 4 } }
@@ -77,19 +77,19 @@ const questions = [
   {
     text: "面对一个复杂的谜题，你更倾向于？",
     options: [
-      { text: "一步一步拆解，用逻辑推理出答案", score: { S: 4 } },
+      { text: "拿出纸笔，一步步推演", score: { S: 4 } },
       { text: "主要用推理，偶尔参考灵感", score: { S: 1 } },
       { text: "相信突然闪现的灵感", score: { N: 1 } },
-      { text: "跳到结论，再回头验证", score: { N: 4 } }
+      { text: "拍脑袋猜一个，反正猜对就行", score: { N: 4 } }
     ]
   },
   {
     text: "你在时间旅行中遇到了未来的自己。对方告诉你，现在的选择会让你失去一切。你会？",
     options: [
-      { text: "追问具体原因，判断未来是否可以改变", score: { S: 4 } },
+      { text: "追问每一个细节，记录下来", score: { S: 4 } },
       { text: "主要关注具体细节，也参考直觉", score: { S: 1 } },
       { text: "思考命运是否可以改写", score: { N: 1 } },
-      { text: "不接受被命运安排，亲自改写结局", score: { N: 4 } }
+      { text: "去你的命运，我偏不", score: { N: 4 } }
     ]
   },
 
@@ -106,7 +106,7 @@ const questions = [
   {
     text: "你在一个陌生星球遇到当地人，他们对陌生人充满敌意。你会？",
     options: [
-      { text: "用逻辑分析他们的恐惧来源，寻找破解点", score: { T: 4 } },
+      { text: "分析他们的心理弱点，逐一击破", score: { T: 4 } },
       { text: "主要分析，也考虑他们的感受", score: { T: 1 } },
       { text: "优先理解他们的恐惧和处境", score: { F: 1 } },
       { text: "用真诚和善意沟通，尝试建立信任", score: { F: 4 } }
@@ -115,28 +115,28 @@ const questions = [
   {
     text: "团队里有人主张牺牲少数人换取整体安全。你会？",
     options: [
-      { text: "评估这个方案是否真的不可替代", score: { T: 4 } },
+      { text: "计算一下牺牲多少人最划算", score: { T: 4 } },
       { text: "主要评估逻辑，也考虑人的感受", score: { T: 1 } },
       { text: "反对把人当成可以计算的代价", score: { F: 1 } },
-      { text: "反对牺牲任何人，寻找替代方案", score: { F: 4 } }
+      { text: "一个都不能少，大不了一起完蛋", score: { F: 4 } }
     ]
   },
   {
     text: "同伴认为你太冒险，希望你放弃一个危险计划。你会？",
     options: [
-      { text: "听取他们的担忧，重新评估风险", score: { F: 4 } },
+      { text: "算了算了，你说什么就是什么", score: { F: 4 } },
       { text: "主要考虑同伴感受，也坚持计划", score: { F: 1 } },
       { text: "解释理由，按原计划执行", score: { T: 1 } },
-      { text: "认为真正的冒险本来就需要承担风险", score: { T: 4 } }
+      { text: "根本不听，计划照旧", score: { T: 4 } }
     ]
   },
   {
     text: "你发现一个敌对者曾经也是受害者，他的行为源于长期创伤。你会？",
     options: [
-      { text: "理解他的痛苦，但不原谅他造成的伤害", score: { T: 4 } },
+      { text: "受害者也是加害者，该判就判", score: { T: 4 } },
       { text: "主要理性判断，也考虑他的经历", score: { T: 1 } },
       { text: "尝试帮助他走出过去，寻找和解的可能", score: { F: 1 } },
-      { text: "理解他的痛苦，给他改变的机会", score: { F: 4 } }
+      { text: "抱着他说我理解你", score: { F: 4 } }
     ]
   },
 
@@ -144,7 +144,7 @@ const questions = [
   {
     text: "同伴被敌人控制，对方要求你交出 TARDIS 的坐标。你会选择？",
     options: [
-      { text: "先谈判，制定详细的解救计划", score: { J: 4 } },
+      { text: "制定一份30页的作战计划书", score: { J: 4 } },
       { text: "大致安排解救步骤，灵活调整", score: { J: 1 } },
       { text: "见机行事，找机会救人", score: { P: 1 } },
       { text: "随机应变，直接冲入救人", score: { P: 4 } }
@@ -165,25 +165,25 @@ const questions = [
       { text: "只在最关键的时刻使用，避免浪费", score: { J: 4 } },
       { text: "大致计划何时使用，灵活决定", score: { J: 1 } },
       { text: "不依赖预知，见机行事", score: { P: 1 } },
-      { text: "不依赖预知，坚持靠自己的行动改变未来", score: { P: 4 } }
+      { text: "想知道什么就预知什么，命短无所谓", score: { P: 4 } }
     ]
   },
   {
     text: "你需要带领一群没有战斗经验的人面对强大敌人。你会？",
     options: [
-      { text: "制定明确分工，让每个人发挥优势", score: { J: 4 } },
+      { text: "每人一张岗位说明书", score: { J: 4 } },
       { text: "大致安排分工，灵活调整", score: { J: 1 } },
       { text: "用灵活的策略打乱敌人的计划", score: { P: 1 } },
-      { text: "随机应变，根据战场情况调整战术", score: { P: 4 } }
+      { text: "跟着感觉冲，赢了再说", score: { P: 4 } }
     ]
   },
   {
     text: "冒险结束后，你终于可以回到原本的生活。你会？",
     options: [
-      { text: "整理经历，把学到的东西用于现实生活", score: { J: 4 } },
+      { text: "把每一天都安排好，绝不浪费", score: { J: 4 } },
       { text: "大致整理，也保留一些冒险的心", score: { J: 1 } },
       { text: "继续关注可能出现的危机", score: { P: 1 } },
-      { text: "再次登上 TARDIS，因为未知仍在召唤你", score: { P: 4 } }
+      { text: "TARDIS 又响了，走！", score: { P: 4 } }
     ]
   },
 
@@ -191,7 +191,7 @@ const questions = [
   {
     text: "一个古老的文明要求你遵守他们的传统，否则就会驱逐你。你会？",
     options: [
-      { text: "完全尊重并遵守他们的传统", score: { O: 4 } },
+      { text: "他们的规矩就是天条，照做", score: { O: 4 } },
       { text: "主要遵守，也保持自己的判断", score: { O: 1 } },
       { text: "只遵守不伤害人的部分", score: { C: 1 } },
       { text: "拒绝不合理的要求，按自己的原则行动", score: { C: 4 } }
@@ -212,13 +212,13 @@ const questions = [
       { text: "有完善的法律和秩序，每个人遵守规则", score: { O: 4 } },
       { text: "有秩序，但保留一定灵活空间", score: { O: 1 } },
       { text: "规则可以根据情况灵活变通", score: { C: 1 } },
-      { text: "每个人自由选择，不受过多约束", score: { C: 4 } }
+      { text: "想要什么就做什么，谁也别管", score: { C: 4 } }
     ]
   },
   {
     text: "如果发现一条规则明显不合理，你会？",
     options: [
-      { text: "仍然遵守，规则就是规则", score: { O: 4 } },
+      { text: "规则就是规则，哪怕错了也遵守", score: { O: 4 } },
       { text: "遵守的同时向上级反映", score: { O: 1 } },
       { text: "在必要时绕过它", score: { C: 1 } },
       { text: "公开反对，直接打破它", score: { C: 4 } }
@@ -227,10 +227,10 @@ const questions = [
   {
     text: "面对命运的安排，你的态度是？",
     options: [
-      { text: "接受命运，尽人事听天命", score: { O: 4 } },
+      { text: "命由天定，认命就好", score: { O: 4 } },
       { text: "在接受的基础上尽力改变", score: { O: 1 } },
       { text: "质疑命运，尝试不同的路", score: { C: 1 } },
-      { text: "完全不接受，亲自改写结局", score: { C: 4 } }
+      { text: "命运？我就是命运", score: { C: 4 } }
     ]
   },
 
@@ -247,7 +247,7 @@ const questions = [
   {
     text: "在团队中，你通常扮演什么角色？",
     options: [
-      { text: "独立思考者，自己拿主意", score: { A: 4 } },
+      { text: "我说了算，其他人照做", score: { A: 4 } },
       { text: "有主见，但也听取别人意见", score: { A: 1 } },
       { text: "积极配合，支持团队决定", score: { G: 1 } },
       { text: "完全融入团队，大家一起决定", score: { G: 4 } }
@@ -265,19 +265,19 @@ const questions = [
   {
     text: "当你和同伴意见冲突时，你会？",
     options: [
-      { text: "坚持自己的立场，不轻易妥协", score: { A: 4 } },
+      { text: "谁说都没用，我坚持", score: { A: 4 } },
       { text: "坚持立场，但愿意倾听", score: { A: 1 } },
       { text: "寻找折中方案", score: { G: 1 } },
-      { text: "优先维护关系，迁就对方", score: { G: 4 } }
+      { text: "好好好，听你的", score: { G: 4 } }
     ]
   },
   {
     text: "你认为最有效的工作方式是？",
     options: [
-      { text: "独立完成，效率最高", score: { A: 4 } },
+      { text: "一个人干完，谁也别来碍事", score: { A: 4 } },
       { text: "以自己为主，偶尔寻求帮助", score: { A: 1 } },
       { text: "团队协作，各展所长", score: { G: 1 } },
-      { text: "紧密配合，像一个整体", score: { G: 4 } }
+      { text: "跟大家绑在一起，共进退", score: { G: 4 } }
     ]
   },
 
@@ -285,7 +285,7 @@ const questions = [
   {
     text: "你在 TARDIS 里无聊时，更想做什么？",
     options: [
-      { text: "一个人看星云、听老歌", score: { I: 4 } },
+      { text: "把自己关在房间里，谁也别打扰", score: { I: 4 } },
       { text: "安静地整理冒险笔记", score: { I: 1 } },
       { text: "和同伴聊聊今天的事", score: { E: 1 } },
       { text: "放音乐、开派对", score: { E: 4 } }
@@ -303,19 +303,19 @@ const questions = [
   {
     text: "当同伴和你意见冲突时，你更倾向于？",
     options: [
-      { text: "坚持自己的判断", score: { T: 4 } },
+      { text: "我的判断就是对的，别废话", score: { T: 4 } },
       { text: "讲道理，但保留意见", score: { T: 1 } },
       { text: "优先照顾对方的情绪", score: { F: 1 } },
-      { text: "为了关系主动妥协", score: { F: 4 } }
+      { text: "你开心就好", score: { F: 4 } }
     ]
   },
   {
     text: "面对一次临时改变行程的冒险，你会？",
     options: [
-      { text: "立刻查资料、规划路线", score: { J: 4 } },
+      { text: "掏出笔记本，重新排计划", score: { J: 4 } },
       { text: "大致安排一下", score: { J: 1 } },
       { text: "跟着感觉走", score: { P: 1 } },
-      { text: "把意外当成惊喜", score: { P: 4 } }
+      { text: "计划？什么计划？", score: { P: 4 } }
     ]
   },
   {
@@ -324,13 +324,13 @@ const questions = [
       { text: "按部就班完成任务", score: { O: 4 } },
       { text: "按计划但灵活应变", score: { O: 1 } },
       { text: "现场即兴发挥", score: { C: 1 } },
-      { text: "完全打破规则，出奇制胜", score: { C: 4 } }
+      { text: "脱了鞋上阵，怎么疯怎么来", score: { C: 4 } }
     ]
   },
   {
     text: "遇到重大危机时，你会先？",
     options: [
-      { text: "自己扛下来，不让别人担心", score: { A: 4 } },
+      { text: "一个人扛，死了也不关别人的事", score: { A: 4 } },
       { text: "先自己想办法，再求助", score: { A: 1 } },
       { text: "和团队商量对策", score: { G: 1 } },
       { text: "把后背交给同伴", score: { G: 4 } }
@@ -342,7 +342,7 @@ const questions = [
       { text: "独自出发，探索未知", score: { I: 4 } },
       { text: "犹豫很久才出发", score: { I: 1 } },
       { text: "带家人一起去", score: { E: 1 } },
-      { text: "找一群朋友一起冒险", score: { E: 4 } }
+      { text: "拉上整个街区的人一起去", score: { E: 4 } }
     ]
   },
   {
@@ -369,7 +369,7 @@ const questions = [
       { text: "按计划完成所有事项", score: { J: 4 } },
       { text: "完成主要目标，留些余量", score: { J: 1 } },
       { text: "想到什么做什么", score: { P: 1 } },
-      { text: "完全随性，走到哪算哪", score: { P: 4 } }
+      { text: "睡醒了再说，走哪算哪", score: { P: 4 } }
     ]
   }
 ];
