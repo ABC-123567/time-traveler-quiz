@@ -110,12 +110,11 @@ function renderQuestion() {
       answers[currentIndex] = index;
       saveProgress();
 
-      if (currentIndex < total - 1) {
-        currentIndex++;
-        renderQuestion();
-      } else {
-        showResult();
-      }
+      // 只更新高亮，不跳转
+      document.querySelectorAll(".option").forEach((btn) => {
+        btn.classList.remove("selected");
+      });
+      button.classList.add("selected");
     };
 
     optionsEl.appendChild(button);
@@ -642,7 +641,19 @@ function downloadPoster() {
   const link = document.createElement("a");
   link.download = "时间旅人测试结果.png";
   link.href = canvas.toDataURL("image/png");
+  document.body.appendChild(link);
   link.click();
+  document.body.removeChild(link);
+
+  // 下载成功提示
+  const btn = event.target;
+  const originalText = btn.textContent;
+  btn.textContent = "✅ 已保存到下载目录";
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = originalText;
+    btn.disabled = false;
+  }, 2000);
 }
 
 loadProgress();
